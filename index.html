@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDS Return Filing — Training & SOP Manual | Maars & Associates</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #1b3a2d;
+  --forest-mid: #244d3c;
+  --emerald: #2a7a4b;
+  --mint: #d4ede0;
+  --cream: #f7f9f5;
+  --cream-dark: #ecefe9;
+  --text: #1a1a1a;
+  --text-mid: #3a3a3a;
+  --text-light: #666;
+  --border: #d0d8cc;
+  --gold: #b5862a;
+  --gold-light: #f0c060;
+  --red: #8b1515;
+  --red-light: #fdf0f0;
+  --amber: #7a4800;
+  --amber-light: #fff8e8;
+  --blue: #1a3a6b;
+  --blue-light: #e8eef8;
+  --sidebar-w: 285px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--cream); color:var(--text); display:flex; min-height:100vh; }
+
+#sidebar { width:var(--sidebar-w); min-height:100vh; background:var(--forest); position:fixed; top:0; left:0; display:flex; flex-direction:column; z-index:100; overflow-y:auto; }
+.sidebar-header { padding:22px 18px 18px; background:linear-gradient(160deg,#101d16 0%,#1b3a2d 100%); border-bottom:1px solid rgba(42,122,75,0.4); }
+.firm-logo { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.logo-mark { width:36px; height:36px; background:var(--emerald); border-radius:6px; display:flex; align-items:center; justify-content:center; font-family:'Libre Baskerville',serif; font-weight:700; color:#fff; font-size:17px; flex-shrink:0; }
+.firm-name { font-family:'Libre Baskerville',serif; color:#fff; font-size:13px; font-weight:700; line-height:1.3; }
+.firm-name span { display:block; color:rgba(180,237,200,0.8); font-family:'Plus Jakarta Sans',sans-serif; font-size:10px; font-weight:400; }
+.doc-badge { background:rgba(42,122,75,0.25); border:1px solid rgba(42,122,75,0.5); border-radius:4px; padding:6px 10px; color:#a8e6c0; font-size:10px; font-weight:500; line-height:1.4; }
+.nav-section { padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.nav-section-title { padding:10px 18px 4px; font-size:9px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:rgba(42,122,75,0.7); }
+.nav-item { display:flex; align-items:center; gap:10px; padding:9px 18px; cursor:pointer; color:rgba(255,255,255,0.7); font-size:12.5px; transition:all 0.16s; border-left:3px solid transparent; line-height:1.3; }
+.nav-item:hover { background:rgba(255,255,255,0.05); color:#fff; }
+.nav-item.active { background:rgba(42,122,75,0.2); color:#a8e6c0; border-left-color:var(--emerald); font-weight:500; }
+.nav-item .nav-num { font-family:'Fira Code',monospace; font-size:10px; color:var(--emerald); opacity:0.9; min-width:20px; }
+.sidebar-footer { margin-top:auto; padding:14px 18px; border-top:1px solid rgba(42,122,75,0.2); font-size:10px; color:rgba(255,255,255,0.3); line-height:1.6; }
+
+#main { margin-left:var(--sidebar-w); flex:1; }
+.topbar { background:#fff; border-bottom:1px solid var(--border); padding:13px 40px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:50; box-shadow:0 1px 4px rgba(0,0,0,0.05); }
+.topbar-title { font-family:'Libre Baskerville',serif; font-size:16px; color:var(--forest); font-weight:700; }
+.topbar-meta { display:flex; gap:10px; }
+.badge { padding:4px 10px; border-radius:20px; font-size:10.5px; font-weight:600; }
+.badge-fy { background:var(--forest); color:#fff; }
+.badge-dept { background:var(--emerald); color:#fff; }
+.badge-level { background:var(--mint); color:var(--forest); border:1px solid #aed4bc; }
+
+.content-area { padding:36px 44px 80px; max-width:960px; }
+.section { display:none; }
+.section.active { display:block; }
+
+.hero { background:linear-gradient(135deg,var(--forest) 0%,#1a4a30 50%,#0e2018 100%); border-radius:12px; padding:38px 42px; margin-bottom:30px; position:relative; overflow:hidden; color:#fff; }
+.hero::before { content:''; position:absolute; top:-40px; right:-30px; width:180px; height:180px; border-radius:50%; border:30px solid rgba(42,122,75,0.2); }
+.hero-tag { display:inline-block; background:rgba(42,122,75,0.3); border:1px solid rgba(42,122,75,0.6); color:#a8e6c0; font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:4px 12px; border-radius:20px; margin-bottom:14px; }
+.hero h1 { font-family:'Libre Baskerville',serif; font-size:28px; font-weight:700; line-height:1.25; margin-bottom:12px; max-width:520px; }
+.hero p { font-size:13.5px; color:rgba(255,255,255,0.7); line-height:1.7; max-width:510px; margin-bottom:20px; }
+.hero-stats { display:flex; gap:28px; }
+.hero-stat-num { font-family:'Libre Baskerville',serif; font-size:22px; font-weight:700; color:#a8e6c0; }
+.hero-stat-label { font-size:10px; color:rgba(255,255,255,0.45); margin-top:2px; }
+
+.section-header { display:flex; align-items:flex-start; gap:16px; margin-bottom:24px; padding-bottom:18px; border-bottom:2px solid var(--cream-dark); }
+.section-icon { width:46px; height:46px; background:var(--forest); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.section-title-group h2 { font-family:'Libre Baskerville',serif; font-size:22px; color:var(--forest); font-weight:700; margin-bottom:4px; }
+.section-title-group p { font-size:13px; color:var(--text-light); }
+
+.card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:22px 26px; margin-bottom:18px; }
+.card-title { font-family:'Libre Baskerville',serif; font-size:16px; font-weight:700; color:var(--forest); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.card-title::before { content:''; width:3px; height:18px; background:var(--emerald); border-radius:2px; flex-shrink:0; }
+
+table { width:100%; border-collapse:collapse; font-size:12.5px; margin:12px 0; }
+thead th { background:var(--forest); color:#fff; padding:9px 13px; text-align:left; font-weight:600; font-size:11px; letter-spacing:0.3px; }
+tbody tr:nth-child(even) { background:#f8faf6; }
+tbody tr:hover { background:#eef3ea; }
+tbody td { padding:8px 13px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.55; }
+
+.alert { border-radius:8px; padding:13px 16px; margin:12px 0; font-size:13px; line-height:1.6; display:flex; gap:11px; align-items:flex-start; }
+.alert-icon { font-size:15px; flex-shrink:0; margin-top:1px; }
+.alert-green { background:var(--mint); border-left:4px solid var(--emerald); color:#0e2a1a; }
+.alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#5a1010; }
+.alert-amber { background:var(--amber-light); border-left:4px solid var(--gold); color:var(--amber); }
+.alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2248; }
+
+.steps { counter-reset:step; margin:14px 0; }
+.step { display:flex; gap:14px; margin-bottom:14px; align-items:flex-start; }
+.step::before { counter-increment:step; content:counter(step); width:28px; height:28px; background:var(--emerald); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Fira Code',monospace; font-size:11px; font-weight:500; flex-shrink:0; margin-top:2px; }
+.step-content h4 { font-size:14px; font-weight:600; color:var(--forest); margin-bottom:4px; }
+.step-content p, .step-content ul { font-size:13px; color:var(--text-mid); line-height:1.65; }
+.step-content ul { padding-left:16px; }
+.step-content ul li { margin-bottom:3px; }
+
+.checklist { list-style:none; margin:8px 0; }
+.checklist li { padding:6px 0 6px 26px; border-bottom:1px solid var(--cream-dark); font-size:13px; position:relative; color:var(--text-mid); line-height:1.5; }
+.checklist li::before { content:'☐'; position:absolute; left:0; color:var(--emerald); font-size:14px; }
+
+.provision { background:linear-gradient(135deg,#f2f8f4,#fff); border:1px solid #c4d8cc; border-radius:8px; padding:14px 18px; margin:9px 0; }
+.provision-ref { font-family:'Fira Code',monospace; font-size:11px; color:var(--emerald); font-weight:500; margin-bottom:4px; letter-spacing:0.5px; }
+.provision-text { font-size:13px; color:var(--text-mid); line-height:1.65; }
+
+.case-study { border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:22px; }
+.case-study-header { background:var(--forest); color:#fff; padding:13px 18px; display:flex; align-items:center; gap:12px; }
+.case-num { background:var(--emerald); color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0; }
+.case-study-body { padding:18px 22px; background:#fff; }
+.case-section { margin-bottom:12px; }
+.case-section-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; }
+.case-section-label.problem { color:var(--red); }
+.case-section-label.approach { color:var(--forest); }
+.case-section-label.solution { color:var(--emerald); }
+.case-section-label.takeaway { color:var(--gold); }
+.case-section p { font-size:13px; line-height:1.65; color:var(--text-mid); }
+
+.qr-formula { background:var(--forest); color:#a8e6c0; font-family:'Fira Code',monospace; font-size:11.5px; padding:14px 16px; border-radius:6px; margin:8px 0; line-height:1.8; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:12px 0; }
+.highlight-box { background:linear-gradient(135deg,#f2f8f4,#fafcf8); border:1px solid #bcd8c8; border-radius:8px; padding:14px 18px; margin:12px 0; }
+ul.std { padding-left:18px; margin:8px 0; }
+ul.std li { font-size:13px; line-height:1.65; color:var(--text-mid); margin-bottom:4px; }
+.mono { font-family:'Fira Code',monospace; font-size:11.5px; background:#eef3ea; padding:2px 6px; border-radius:3px; }
+hr { border:none; border-top:1px solid var(--border); margin:18px 0; }
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="firm-logo">
+      <div class="logo-mark">M</div>
+      <div class="firm-name">CA Akash Agarwal<span>Maars & Associates, Chartered Accountants</span></div>
+    </div>
+    <div class="doc-badge">TDS Return Filing & Compliance<br>Training & SOP Manual — FY 2025-26 / 26-27</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <div class="nav-item active" onclick="showSection('s0')"><span class="nav-num">00</span> Introduction & Cover</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Foundation Modules</div>
+    <div class="nav-item" onclick="showSection('s1')"><span class="nav-num">01</span> Department Overview</div>
+    <div class="nav-item" onclick="showSection('s2')"><span class="nav-num">02</span> Conceptual Foundation</div>
+    <div class="nav-item" onclick="showSection('s3')"><span class="nav-num">03</span> Client Data Understanding</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Execution Modules</div>
+    <div class="nav-item" onclick="showSection('s4')"><span class="nav-num">04</span> Step-by-Step Workflow</div>
+    <div class="nav-item" onclick="showSection('s5')"><span class="nav-num">05</span> Compliance & Legal</div>
+    <div class="nav-item" onclick="showSection('s6')"><span class="nav-num">06</span> Working Formats & MIS</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Quality & Risk</div>
+    <div class="nav-item" onclick="showSection('s7')"><span class="nav-num">07</span> Error Handling & Risk Areas</div>
+    <div class="nav-item" onclick="showSection('s8')"><span class="nav-num">08</span> Review & Quality Control</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Advanced & Practice</div>
+    <div class="nav-item" onclick="showSection('s9')"><span class="nav-num">09</span> Advanced Level Knowledge</div>
+    <div class="nav-item" onclick="showSection('s10')"><span class="nav-num">10</span> Office SOP & Conduct</div>
+    <div class="nav-item" onclick="showSection('s11')"><span class="nav-num">11</span> Tools & Software</div>
+    <div class="nav-item" onclick="showSection('s12')"><span class="nav-num">12</span> Case Studies</div>
+    <div class="nav-item" onclick="showSection('s13')"><span class="nav-num">13</span> Quick Reference</div>
+  </div>
+  <div class="sidebar-footer">📞 8799999935 &nbsp;|&nbsp; Maars & Associates<br>Chartered Accountants, Surat<br><strong style="color:rgba(42,122,75,0.6);">Confidential — Internal Training Use Only</strong></div>
+</nav>
+
+<div id="main">
+  <div class="topbar">
+    <div class="topbar-title">TDS Return Filing — Training & SOP</div>
+    <div class="topbar-meta">
+      <span class="badge badge-fy">FY 2025-26 / 26-27</span>
+      <span class="badge badge-dept">TDS Compliance</span>
+      <span class="badge badge-level">All Levels</span>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- S0 -->
+    <div class="section active" id="s0">
+      <div class="hero">
+        <div class="hero-tag">Internal Training Document</div>
+        <h1>TDS / TCS Return Filing & Compliance</h1>
+        <p>Comprehensive SOP covering TDS deduction, deposit, quarterly return filing, corrections, and certificate issuance — for all deductor types. Covers Finance Act 2025 amendments including Sec. 194T and revised 194-I, 194Q, 206AB provisions.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">13</div><div class="hero-stat-label">Modules</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">30+</div><div class="hero-stat-label">TDS Sections</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">FY26</div><div class="hero-stat-label">Updated To</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Case Studies</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Document Validity & Scope</div>
+        <table>
+          <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Applicable FY</td><td>FY 2025-26 (April 2025 – March 2026) & FY 2026-27</td></tr>
+            <tr><td>Primary Legislation</td><td>Income Tax Act, 1961 — Chapter XVII (Sec. 190–206CCA)</td></tr>
+            <tr><td>Rules Reference</td><td>Income Tax Rules, 1962 — Rules 30, 31, 31A, 31AA, 37BA</td></tr>
+            <tr><td>Portal</td><td>TRACES (traces.gov.in) & Income Tax Portal (incometax.gov.in)</td></tr>
+            <tr><td>Forms Covered</td><td>24Q, 26Q, 27Q, 27EQ (TCS), 27D (TCS certificate), 16, 16A, 12BA</td></tr>
+            <tr><td>Key FY 2025-26 Amendments</td><td>Sec. 194T (partner payments), Sec. 194-IA threshold change, Sec. 206AB (higher TDS on non-filers), revised Sec. 194Q, increased TDS-free limits on various sections</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S1: OVERVIEW -->
+    <div class="section" id="s1">
+      <div class="section-header">
+        <div class="section-icon">📘</div>
+        <div class="section-title-group"><h2>Department Overview</h2><p>TDS mechanism, forms, deductor types, and regulatory framework</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">TDS Returns — Form Matrix</div>
+        <table>
+          <thead><tr><th>Form</th><th>Nature of Payment</th><th>Quarter</th><th>Due Date</th></tr></thead>
+          <tbody>
+            <tr><td><strong>24Q</strong></td><td>Salaries (Sec. 192)</td><td>Q1/Q2/Q3/Q4</td><td>Q1–Q3: 31st of following month; Q4: 31 May</td></tr>
+            <tr><td><strong>26Q</strong></td><td>Non-salary payments to residents (194A, 194C, 194H, 194I, 194J, etc.)</td><td>Q1/Q2/Q3/Q4</td><td>Q1–Q3: 31st of following month; Q4: 31 May</td></tr>
+            <tr><td><strong>27Q</strong></td><td>Payments to non-residents (195, 196A-D)</td><td>Q1/Q2/Q3/Q4</td><td>Same as 26Q</td></tr>
+            <tr><td><strong>27EQ</strong></td><td>Tax Collected at Source (TCS)</td><td>Q1/Q2/Q3/Q4</td><td>Same as above</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">TDS Section Reference — Most Common Sections</div>
+        <table>
+          <thead><tr><th>Section</th><th>Nature of Payment</th><th>TDS Rate</th><th>Threshold</th></tr></thead>
+          <tbody>
+            <tr><td>192</td><td>Salary</td><td>As per slab</td><td>Basic exemption limit</td></tr>
+            <tr><td>192A</td><td>Premature PF withdrawal</td><td>10%</td><td>₹50,000</td></tr>
+            <tr><td>193</td><td>Interest on securities</td><td>10%</td><td>₹10,000</td></tr>
+            <tr><td>194</td><td>Dividend</td><td>10%</td><td>₹5,000</td></tr>
+            <tr><td>194A</td><td>Interest (other than securities — FD, etc.)</td><td>10%</td><td>₹50,000 (banks, senior citizens); ₹10,000 (others)</td></tr>
+            <tr><td>194C</td><td>Contractor / sub-contractor payments</td><td>1% (individual/HUF); 2% (others)</td><td>Single: ₹30,000; Aggregate: ₹1,00,000 p.a.</td></tr>
+            <tr><td>194D</td><td>Insurance commission</td><td>5%</td><td>₹15,000</td></tr>
+            <tr><td>194H</td><td>Commission / brokerage</td><td>5%</td><td>₹20,000 (revised FY 2024-25 onwards)</td></tr>
+            <tr><td>194-I</td><td>Rent (land, building, plant & machinery)</td><td>10% (land/building); 2% (P&M)</td><td>₹2,40,000 p.a.</td></tr>
+            <tr><td>194-IA</td><td>Immovable property purchase payment</td><td>1%</td><td>₹50,00,000 (stamp duty value or consideration, whichever higher)</td></tr>
+            <tr><td>194-IB</td><td>Rent by individual/HUF (not under 44AB)</td><td>5%</td><td>₹50,000 per month</td></tr>
+            <tr><td>194J</td><td>Professional / technical fees</td><td>10% (professional); 2% (technical)</td><td>₹30,000</td></tr>
+            <tr><td>194N</td><td>Cash withdrawal from bank</td><td>2% (above ₹1Cr, filer); 5% (above ₹20L, non-filer)</td><td>₹1,00,00,000</td></tr>
+            <tr><td>194Q</td><td>Purchase of goods by buyer</td><td>0.1%</td><td>Purchase > ₹50L from single seller (buyer T/O > ₹10 Cr)</td></tr>
+            <tr><td>194T</td><td>Partner payments (salary, interest, commission) — NEW w.e.f. April 2025</td><td>10%</td><td>₹20,000 aggregate per partner p.a.</td></tr>
+            <tr><td>195</td><td>Payment to non-resident (any income)</td><td>As applicable / treaty rate</td><td>Any amount exceeding basic limit</td></tr>
+            <tr><td>206AB</td><td>Higher TDS on non-filers</td><td>2x of applicable rate or 5% — whichever higher</td><td>Payee not filed ITR for 2 preceding years; TDS > ₹50,000 each year</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Deductor Types & Responsibilities</div>
+        <table>
+          <thead><tr><th>Deductor Type</th><th>TAN Required?</th><th>Forms Filed</th><th>Typical Our Clients</th></tr></thead>
+          <tbody>
+            <tr><td>Company (Pvt/Public)</td><td>Yes</td><td>24Q + 26Q (+ 27Q if NR payments)</td><td>Manufacturing, trading companies</td></tr>
+            <tr><td>Partnership Firm / LLP</td><td>Yes (if 194C/J etc. applicable)</td><td>24Q + 26Q + 27EQ (if TCS)</td><td>Trading firms, service firms; also 194T from FY 25-26</td></tr>
+            <tr><td>Individual / HUF (under 44AB)</td><td>Yes</td><td>26Q / 24Q</td><td>Large traders, professionals</td></tr>
+            <tr><td>Individual / HUF (not under 44AB)</td><td>Only for 194-IB (rent) or 194M</td><td>26QC (rent) / 26QD</td><td>Individuals paying rent > ₹50K/month</td></tr>
+            <tr><td>Government deductors</td><td>TAN or AIN</td><td>24Q / 26Q</td><td>Not typical client base</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S2: CONCEPTS -->
+    <div class="section" id="s2">
+      <div class="section-header">
+        <div class="section-icon">🧠</div>
+        <div class="section-title-group"><h2>Conceptual Foundation</h2><p>TDS mechanism, key definitions, time of deduction, and common misunderstandings</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">The TDS Mechanism — How It Works</div>
+        <div class="alert alert-blue"><div class="alert-icon">💡</div><div><strong>Simple Explanation:</strong> The deductor (payer) withholds tax from the payment made to the deductee (payee). The withheld amount is deposited with the government. The deductee claims credit for this TDS in their ITR via Form 26AS / AIS. Your job: ensure TDS is correctly deducted → timely deposited → accurately reported in quarterly returns → certificate issued to deductee.</div></div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>Identify: Is payment above threshold?</h4><p>Check section-wise threshold (annual/per-payment). TDS applicable only if payment exceeds threshold. Once threshold crossed — deduct on entire amount from first payment onwards.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Determine: When to deduct?</h4><p>Earlier of: (a) Credit to payee's account, or (b) Actual payment. Even "book entries" crediting payee trigger TDS. Exception: Salary — deduct at time of payment.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Compute: Correct rate</h4><p>Apply section-wise rate. Check: Is payee a non-filer under Sec. 206AB? If yes — 2x or 5%, whichever higher. Verify PAN — no PAN = 20% TDS minimum.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Deposit: Within due date</h4><p>Government deductors: same day. Non-government: 7th of following month (March exception: 30 April). Pay via Challan 281 on IT portal.</p></div></div>
+          <div class="step"><div class="step-content"><h4>File: Quarterly TDS return</h4><p>File 24Q / 26Q / 27Q / 27EQ by quarterly due date on TRACES / e-filing portal using RPU software. Attach correct FVU validated file.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Issue: TDS Certificates</h4><p>Issue Form 16 (salary) / Form 16A (non-salary) to deductees from TRACES portal. Mandatory — failure attracts penalty.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Key Definitions</div>
+        <table>
+          <thead><tr><th>Term</th><th>Meaning</th><th>Practical Point</th></tr></thead>
+          <tbody>
+            <tr><td><strong>TAN (Tax Deduction Account Number)</strong></td><td>10-digit alphanumeric number allotted to deductor</td><td>Mandatory for filing TDS returns. Quote on all challans and certificates. Never file with wrong TAN.</td></tr>
+            <tr><td><strong>Time of Deduction</strong></td><td>Earlier of credit or payment</td><td>"Payable" in books = credit = TDS trigger. Don't wait for actual bank payment.</td></tr>
+            <tr><td><strong>Gross Amount</strong></td><td>TDS is deducted on gross payment (pre-TDS)</td><td>If payment is ₹100, TDS @ 10% = ₹10, net payment = ₹90. TDS on ₹100, not ₹90.</td></tr>
+            <tr><td><strong>Lower Deduction Certificate (Sec. 197)</strong></td><td>Payee obtains certificate from AO for lower/nil TDS</td><td>Deductor must verify certificate — number, validity, applicable section, and deductee PAN. Apply stated rate.</td></tr>
+            <tr><td><strong>Form 15G / 15H</strong></td><td>Self-declaration by payee that income is below taxable limit</td><td>15G: non-senior citizens; 15H: senior citizens. Valid only for specific sections (194A, 193, 194, etc.). If received — no TDS deducted. Archive all 15G/H received.</td></tr>
+            <tr><td><strong>206AB — Non-filer higher TDS</strong></td><td>Payee who hasn't filed ITR for 2 preceding years with TDS > ₹50K each year</td><td>Must check payee status on portal's compliance check utility before each payment. Higher rate applies regardless of payee's objection.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Section 194T — New Section w.e.f. 1 April 2025 (Critical for Firm Clients)</div>
+        <div class="provision">
+          <div class="provision-ref">Sec. 194T — TDS on Payments by Firm to Partners</div>
+          <div class="provision-text">
+            <strong>What it covers:</strong> Salary, remuneration, commission, bonus, or interest paid (or credited) by a partnership firm (including LLP) to any of its partners.<br><br>
+            <strong>Rate:</strong> 10%<br>
+            <strong>Threshold:</strong> ₹20,000 per partner in aggregate in a financial year.<br>
+            <strong>Deductor:</strong> The firm/LLP itself.<br>
+            <strong>Form:</strong> Reported in 26Q (non-salary payments).<br><br>
+            <strong>Action required:</strong> All partnership firm and LLP clients must now deduct TDS on partner remuneration and interest if aggregate exceeds ₹20,000. Firm must obtain TAN if not already held. Partners must file ITR showing TDS credit. This impacts every trading/manufacturing firm client.
+          </div>
+        </div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Immediate Action — FY 2025-26:</strong> Review all partnership firm clients. Identify partner payments. If aggregate > ₹20,000, TDS must be deducted from April 2025 onwards. Non-deduction = interest + penalty + short deduction demand.</div></div>
+      </div>
+    </div>
+
+    <!-- S3: CLIENT DATA -->
+    <div class="section" id="s3">
+      <div class="section-header">
+        <div class="section-icon">📂</div>
+        <div class="section-title-group"><h2>Client Data Understanding</h2><p>Documents required for TDS return preparation and validation</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Documents Required — Quarterly TDS Return Preparation</div>
+        <table>
+          <thead><tr><th>#</th><th>Document</th><th>Form</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Salary register / payroll summary (month-wise)</td><td>24Q</td><td>HR / Accounts</td></tr>
+            <tr><td>2</td><td>Investment declaration by employees (Part B of Form 12BB)</td><td>24Q</td><td>Employees → HR</td></tr>
+            <tr><td>3</td><td>Perquisite computation (if any)</td><td>24Q</td><td>HR / CA</td></tr>
+            <tr><td>4</td><td>Vendor payment register (section-wise)</td><td>26Q</td><td>Client accounts</td></tr>
+            <tr><td>5</td><td>PAN of all deductees</td><td>All forms</td><td>Client's vendor master</td></tr>
+            <tr><td>6</td><td>TDS challan details (BSR code, Date, Serial no, Amount)</td><td>All forms</td><td>Client / online challan</td></tr>
+            <tr><td>7</td><td>Form 15G / 15H received from payees</td><td>26Q</td><td>Payees → Client</td></tr>
+            <tr><td>8</td><td>Lower deduction certificates (Sec. 197)</td><td>All forms</td><td>Payees → Client</td></tr>
+            <tr><td>9</td><td>Previous quarter's TDS return filed (for matching)</td><td>All forms</td><td>TRACES / firm records</td></tr>
+            <tr><td>10</td><td>Non-resident payment details (FEMA compliance, DTAA, 15CA/CB if applicable)</td><td>27Q</td><td>Client + CA computation</td></tr>
+            <tr><td>11</td><td>Purchase register (for Sec. 194Q)</td><td>26Q</td><td>Client accounts</td></tr>
+            <tr><td>12</td><td>Partner remuneration and interest working (FY 2025-26 — Sec. 194T)</td><td>26Q</td><td>Partnership deed + accounts</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Data Validation Checks Before Filing</div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>PAN Validation</h4><p>Validate all deductee PANs on TRACES bulk PAN verification utility. Invalid PAN = 20% TDS rate applies. Wrong PAN in return = demand on deductor for higher TDS differential.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Challan Matching</h4><p>Every challan in return must match the actual deposit — BSR code, date, serial number, and amount. Any mismatch = challan unmatched = default in TRACES. Run TRACES challan status check before filing.</p></div></div>
+          <div class="step"><div class="step-content"><h4>206AB Compliance Check</h4><p>For each new payee and for payments above ₹50K per year to existing payees — run 206AB compliance check on IT portal. If non-filer status confirmed — apply higher rate. Document the check date.</p></div></div>
+          <div class="step"><div class="step-content"><h4>15G/15H Archive</h4><p>Verify all 15G/15H declarations received correspond to entries where TDS is nil. Archive physically and digitally. TRACES requires reporting of 15G/15H count in return.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Section Classification</h4><p>Verify each payment is mapped to the correct TDS section. Common confusion: 194C vs 194J (work contract vs professional); 194I vs 194-IB (commercial rent vs residential). Wrong section = wrong rate = short deduction demand.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Red Flags — Stop and Escalate</div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Deductee PAN is INVALID:</strong> Do not file with invalid PAN. Contact client to obtain correct PAN. Filing with invalid PAN triggers 20% TDS rate difference demand automatically.</div></div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>TDS deducted but not deposited:</strong> Verify challan deposit before filing return. Undeposited TDS = criminal liability on deductor under Sec. 276B (rigorous imprisonment up to 7 years).</div></div>
+        <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Payment to non-resident without 15CA/CB (if applicable):</strong> Payments above ₹5L per payee per year require Form 15CA/CB. Do not proceed without CA-certified 15CB and portal-filed 15CA. Bank may block remittance.</div></div>
+        <div class="alert alert-amber"><div class="alert-icon">🟡</div><div><strong>Duplicate PAN entries across deductees:</strong> Same PAN with different names = data entry error. Verify before filing — post-filing correction requires TRACES correction statement.</div></div>
+      </div>
+    </div>
+
+    <!-- S4: WORKFLOW -->
+    <div class="section" id="s4">
+      <div class="section-header">
+        <div class="section-icon">⚙️</div>
+        <div class="section-title-group"><h2>Step-by-Step Execution Workflow</h2><p>Monthly deposit → Quarterly return → Certificate issuance</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Monthly TDS Deposit Workflow</div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>Collect Monthly TDS Data from Client</h4><ul><li>Vendor payments made during month</li><li>Salary paid / credited</li><li>Partner remuneration / interest (FY 2025-26 onwards)</li><li>Any new payees or one-time payments</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Compute TDS Payable</h4><ul><li>Apply section-wise rates to applicable payments</li><li>Check 15G/15H for nil-TDS entries</li><li>Check 197 certificate for lower rate entries</li><li>Check 206AB for non-filer higher rate</li><li>Prepare TDS computation sheet (section-wise)</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Create Challan 281 and Deposit</h4><ul><li>Portal → e-Pay Tax → Challan 281 (TDS/TCS)</li><li>Select appropriate minor head: 200 (TDS) or 400 (regular)</li><li>Enter Section-wise: CGST / SGST equivalent — here enter: 192 (salary) / 194C / 194J etc. as separate challans or use single challan (preferred)</li><li>Due date: 7th of following month (30 April for March)</li><li>Download challan after payment — note BSR code, date, SRN</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Update TDS Register</h4><p>Maintain monthly running register: section-wise TDS deducted, challan deposited, balance carryforward. This is the primary source for quarterly return preparation.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Quarterly Return Filing Workflow (24Q / 26Q)</div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>Download RPU (Return Preparation Utility)</h4><p>Download latest NSDL RPU from TRACES or tin-nsdl.com. Version updates regularly — always use latest version. Do not use outdated RPU as it may reject new section codes.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Prepare Return in RPU</h4><ul><li>Enter Deductor details: TAN, PAN, Name, Address, Contact</li><li>Enter Challan details: BSR code, deposit date, amount, section</li><li>Enter Deductee details: PAN, Name, Amount paid, TDS, Section</li><li>Map each deductee entry to the correct challan</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Validate using FVU (File Validation Utility)</h4><p>Run FVU — download from NSDL. If errors: resolve all errors (zero tolerance). If only warnings — review and document. FVU generates .fvu file — this is the upload file.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Upload on ITD Portal</h4><ul><li>Login with deductor's TAN credentials on incometax.gov.in</li><li>e-File → TDS → Upload TDS</li><li>Upload .fvu file; authenticate with DSC (recommended) or EVC</li><li>Note Provisional Receipt Number (PRN)</li></ul></div></div>
+          <div class="step"><div class="step-content"><h4>Verify Filing on TRACES</h4><p>After 24–48 hours — login to TRACES with TAN. Check filing status against PRN. Status should show "Accepted". If "Rejected" — identify error and file correction statement.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Issue TDS Certificates</h4><ul><li>Form 16A (non-salary): Generated from TRACES after return is accepted. Download and issue within 15 days of due date of return.</li><li>Form 16 (salary — 24Q): Generate Part A from TRACES; prepare Part B in house (based on employee's computation). Issue by 15 June for March quarter.</li></ul></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">TDS Correction Statement — When and How</div>
+        <div class="alert alert-amber"><div class="alert-icon">⚠️</div><div><strong>Correction is necessary when:</strong> Wrong PAN, wrong amount, wrong section, wrong challan, additional entries missed, or deductee name error in original return.</div></div>
+        <div class="steps">
+          <div class="step"><div class="step-content"><h4>Identify the correction type</h4><p>C1: Deductor details only; C2: Challan details; C3: Deductee details; C4: PAN addition/modification; C5: Add new deductees; C9: Add new challan.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Download original return from TRACES</h4><p>Login TRACES → Statements/Payments → Request for Conso File → Download consolidated file (.csi).</p></div></div>
+          <div class="step"><div class="step-content"><h4>Prepare correction in RPU</h4><p>Open Conso file in RPU → make corrections → validate → FVU → upload as correction statement on portal.</p></div></div>
+          <div class="step"><div class="step-content"><h4>Issue revised certificate after correction</h4><p>Once correction is accepted on TRACES — regenerate and reissue Form 16 / 16A to affected deductees.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5: COMPLIANCE -->
+    <div class="section" id="s5">
+      <div class="section-header">
+        <div class="section-icon">🧾</div>
+        <div class="section-title-group"><h2>Compliance & Legal Provisions</h2><p>Due dates, penalties, interest, and key sections</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">TDS Due Date Master — FY 2025-26</div>
+        <table>
+          <thead><tr><th>Activity</th><th>Due Date</th><th>Section / Rule</th></tr></thead>
+          <tbody>
+            <tr><td>Monthly TDS deposit (non-govt)</td><td>7th of following month (except March — 30 April)</td><td>Rule 30</td></tr>
+            <tr><td>Monthly TCS deposit</td><td>7th of following month</td><td>Rule 37CA</td></tr>
+            <tr><td>TDS Return Q1 (Apr–Jun)</td><td>31 July</td><td>Rule 31A</td></tr>
+            <tr><td>TDS Return Q2 (Jul–Sep)</td><td>31 October</td><td>Rule 31A</td></tr>
+            <tr><td>TDS Return Q3 (Oct–Dec)</td><td>31 January</td><td>Rule 31A</td></tr>
+            <tr><td>TDS Return Q4 (Jan–Mar)</td><td>31 May</td><td>Rule 31A</td></tr>
+            <tr><td>Form 16A issue (non-salary)</td><td>Within 15 days of return due date</td><td>Rule 31</td></tr>
+            <tr><td>Form 16 issue (salary)</td><td>15 June (Q4 only)</td><td>Rule 31</td></tr>
+            <tr><td>Form 26QB (property purchase TDS)</td><td>30 days from end of month of deduction</td><td>Rule 30</td></tr>
+            <tr><td>Form 26QC (rent TDS by individual)</td><td>30 days from end of last month of tenancy or FY end</td><td>Rule 30</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Penalties & Interest — Key Provisions</div>
+        <table>
+          <thead><tr><th>Default</th><th>Section</th><th>Consequence</th></tr></thead>
+          <tbody>
+            <tr><td>Non-deduction of TDS</td><td>Sec. 201(1)</td><td>Deductor becomes "assessee in default" — liable to pay TDS + interest + penalty. Disallowance u/s 40(a)(ia) — 30% of expense disallowed in deductor's ITR</td></tr>
+            <tr><td>Late deduction of TDS</td><td>Sec. 201(1A)</td><td>Interest @ 1% per month from date TDS was deductible to date of deduction</td></tr>
+            <tr><td>Late deposit after deduction</td><td>Sec. 201(1A)</td><td>Interest @ 1.5% per month from date of deduction to date of deposit</td></tr>
+            <tr><td>Late filing of TDS return</td><td>Sec. 234E</td><td>₹200 per day (max = TDS amount) — automatic, computed from due date to actual filing date</td></tr>
+            <tr><td>Failure to file TDS return</td><td>Sec. 271H</td><td>Min ₹10,000 to Max ₹1,00,000 per return (in addition to Sec. 234E)</td></tr>
+            <tr><td>Failure to issue TDS certificate</td><td>Sec. 272A(2)(g)</td><td>₹100 per day per certificate (max = TDS amount)</td></tr>
+            <tr><td>Non-deduction on non-resident payment</td><td>Sec. 195 + 201</td><td>Full tax + interest + penalty; deductor's audit triggered</td></tr>
+            <tr><td>Deposit of TDS after deduction but not deposited (wilful)</td><td>Sec. 276B</td><td>Rigorous imprisonment 3 months to 7 years + fine</td></tr>
+          </tbody>
+        </table>
+        <div class="alert alert-red"><div class="alert-icon">🚫</div><div><strong>40(a)(ia) Disallowance:</strong> If TDS not deducted on expenses paid to resident parties — 30% of such expense is disallowed in deductor's P&L. For a manufacturing client paying ₹50L in contractor charges without TDS — disallowance = ₹15L. Tax impact at 30% rate = ₹4.5L additional tax. This is the biggest commercial reason clients must comply.</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Finance Act 2025 — TDS Amendments</div>
+        <div class="provision">
+          <div class="provision-ref">Sec. 194-IA — Property Purchase TDS Threshold (Amended)</div>
+          <div class="provision-text">TDS @ 1% on purchase of immovable property now applies where the consideration OR the stamp duty value exceeds ₹50L — whichever is higher. Previously only actual consideration was compared. Effective from April 2025. Impact: Property buyers must now check stamp duty value even if actual price is below ₹50L.</div>
+        </div>
+        <div class="provision">
+          <div class="provision-ref">Sec. 194-I — Rent — Revised Position</div>
+          <div class="provision-text">Annual rent threshold remains ₹2,40,000. However, rent includes "any other payment" in nature of rent — clarified to include CAM (Common Area Maintenance) charges and similar facility charges in commercial leases. Advise clients accordingly.</div>
+        </div>
+        <div class="provision">
+          <div class="provision-ref">Sec. 206AB / 206CCA — Non-Filer Higher TDS — Compliance Check Utility Updated</div>
+          <div class="provision-text">Income Tax Department has updated the bulk compliance check utility on the portal to reflect AY 2024-25 and AY 2025-26 non-filer data. Must run compliance check on this utility before every significant payment. Screenshot the result and archive.</div>
+        </div>
+        <div class="provision">
+          <div class="provision-ref">TCS under Sec. 206C(1H) — Goods Purchase above ₹50L</div>
+          <div class="provision-text">TCS @ 0.1% on sale of goods above ₹50L still applies for sellers with turnover > ₹10 Cr. Note: If TDS is deducted under 194Q by buyer, TCS not applicable (no double deduction). Reconcile 194Q vs 206C(1H) for eligible clients.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6: FORMATS -->
+    <div class="section" id="s6">
+      <div class="section-header">
+        <div class="section-icon">📊</div>
+        <div class="section-title-group"><h2>Working Formats & MIS</h2><p>Excel structures for TDS register, challan tracker, and compliance MIS</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">TDS Monthly Register — Excel Structure</div>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:10px;">File: <span class="mono">CLIENT_TDS_Register_FY2526.xlsx</span> — one file per client per year</p>
+        <table>
+          <thead><tr><th>Tab</th><th>Columns</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>24Q_Salary</td><td>Employee Name | PAN | Month | Gross Salary | Standard Ded | Taxable | TDS Deducted | TDS Deposited | Challan Ref</td><td>Monthly salary TDS tracking</td></tr>
+            <tr><td>26Q_Non-Salary</td><td>Deductee Name | PAN | Section | Payment Date | Gross Amount | TDS Rate | TDS Deducted | Challan Date | Deposit Amount | Balance</td><td>Vendor TDS tracking</td></tr>
+            <tr><td>Challan_Log</td><td>Month | Challan No | BSR Code | Date of Deposit | Amount | Section(s) | Minor Head</td><td>Challan master — for quarterly return</td></tr>
+            <tr><td>15G_15H_Log</td><td>Deductee Name | PAN | Date | Section | Amount | Declaration Type (G/H) | Archived (Y/N)</td><td>Compliance documentation</td></tr>
+            <tr><td>197_Certificate_Log</td><td>Deductee | PAN | Certificate No | AO who issued | Valid From | Valid To | Section | Rate | Current Balance</td><td>Lower deduction compliance</td></tr>
+            <tr><td>206AB_Check_Log</td><td>Deductee | PAN | Check Date | Status (Filer/Non-Filer) | Rate Applied | Screenshot Archived</td><td>Non-filer higher TDS compliance</td></tr>
+            <tr><td>Quarterly_Summary</td><td>Quarter | 24Q Amount | 26Q Amount | Total TDS | Deposited | Variance | Return Filed Date | PRN</td><td>Quarter-end reconciliation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Firm-Level TDS Compliance Tracker</div>
+        <p style="font-size:13px;color:var(--text-mid);margin-bottom:10px;">File: <span class="mono">MAARS_TDS_Tracker_FY2526.xlsx</span></p>
+        <table>
+          <thead><tr><th>Column</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Client Name</td><td>Full legal name</td></tr>
+            <tr><td>TAN</td><td>10-character TAN</td></tr>
+            <tr><td>Form Type</td><td>24Q / 26Q / 27Q / 27EQ</td></tr>
+            <tr><td>Quarter</td><td>Q1 / Q2 / Q3 / Q4</td></tr>
+            <tr><td>Return Due Date</td><td>31 Jul / 31 Oct / 31 Jan / 31 May</td></tr>
+            <tr><td>Return Filed Date</td><td>Actual date</td></tr>
+            <tr><td>PRN</td><td>Provisional Receipt Number from portal</td></tr>
+            <tr><td>TRACES Status</td><td>Accepted / Processing / Rejected</td></tr>
+            <tr><td>Sec. 234E Late Fee</td><td>Computed late fee (₹200 × days)</td></tr>
+            <tr><td>Certificates Issued</td><td>Yes / No / Pending</td></tr>
+            <tr><td>Assigned Staff</td><td>Name</td></tr>
+            <tr><td>Status</td><td>Filed / Pending / NA — colour coded</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Key Computation Formulas</div>
+        <div class="qr-formula">
+TDS ON VENDOR PAYMENT:
+  TDS = Gross Payment × Applicable Rate (section-wise)
+  Net Payment to Vendor = Gross − TDS
+  [Always deduct on GROSS amount]
+
+INTEREST ON LATE DEDUCTION (Sec. 201(1A)):
+  = TDS Amount × 1% × Number of months (from deductible date to deduction date)
+  [Month = any part of month counts as full month]
+
+INTEREST ON LATE DEPOSIT (Sec. 201(1A)):
+  = TDS Amount × 1.5% × Number of months (from deduction date to deposit date)
+
+LATE FILING FEE (Sec. 234E):
+  = ₹200 × Number of days delayed
+  Max = TDS amount in the return
+
+40(a)(ia) DISALLOWANCE:
+  = 30% of payment on which TDS was not deducted
+  [Add back in Profit & Loss while computing business income in ITR]
+
+206AB RATE CHECK:
+  If payee is non-filer: Apply HIGHER of (2 × applicable rate) OR 5%
+  Example: 194C rate = 1% → 206AB rate = max(2%, 5%) = 5%
+  Example: 194J rate = 10% → 206AB rate = max(20%, 5%) = 20%
+        </div>
+      </div>
+    </div>
+
+    <!-- S7: ERRORS -->
+    <div class="section" id="s7">
+      <div class="section-header">
+        <div class="section-icon">⚠️</div>
+        <div class="section-title-group"><h2>Error Handling & Risk Areas</h2><p>Common mistakes, risk areas, scrutiny triggers</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Top 15 TDS Mistakes — With Corrections</div>
+        <table>
+          <thead><tr><th>#</th><th>Mistake</th><th>Consequence</th><th>Correction</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>TDS not deducted on "payable" entries (credit in books)</td><td>Assessee in default; 40(a)(ia) disallowance</td><td>TDS trigger = credit OR payment — whichever is earlier. Check ledgers for year-end payables.</td></tr>
+            <tr><td>2</td><td>Wrong section applied (194C vs 194J)</td><td>Short deduction demand; deductee 26AS shows wrong section</td><td>194C = work + supply of material (primary). 194J = professional / technical service only. When in doubt — escalate.</td></tr>
+            <tr><td>3</td><td>TDS on gross but net amount charged to client</td><td>Short deduction</td><td>TDS always on gross; if absorbing TDS — grossing up required. Consult senior.</td></tr>
+            <tr><td>4</td><td>Not checking 206AB before payment</td><td>Short deduction at lower rate; demand for differential</td><td>Run 206AB check for every payee annually at minimum; more frequently for new payees.</td></tr>
+            <tr><td>5</td><td>Accepting 15G from corporate entity</td><td>15G not valid for companies/firms; TDS still applicable</td><td>15G/15H valid only for individuals (and HUF for 15G). Deduct TDS despite 15G from non-individual.</td></tr>
+            <tr><td>6</td><td>Wrong BSR code / challan date in return</td><td>Challan unmatched; demand notice</td><td>Double-check all challan details from OLTAS (online TAN status) before entering in RPU.</td></tr>
+            <tr><td>7</td><td>Filing return without challan being verified as credited</td><td>Return rejected; correction required</td><td>Verify challan credit on TRACES before filing return. Allow 4–5 days post deposit for TRACES update.</td></tr>
+            <tr><td>8</td><td>Missing year-end provisions — no TDS on outstanding payables</td><td>40(a)(ia) disallowance; deductee's TDS credit lost</td><td>In March — review all outstanding vendor payables; deduct TDS; deposit by 30 April.</td></tr>
+            <tr><td>9</td><td>Not applying 197 certificate rate correctly</td><td>Excess/short deduction; deductee's refund computation affected</td><td>Read 197 certificate carefully — section, rate, validity period. Apply only to eligible section and within validity.</td></tr>
+            <tr><td>10</td><td>Salary TDS not revised after new regime selection by employee mid-year</td><td>Short or excess deduction</td><td>Collect revised Form 12BB after April. Recalculate TDS projection for remaining months. Adjust.</td></tr>
+            <tr><td>11</td><td>194T not deducted on partner remuneration (FY 2025-26)</td><td>Assessee in default; penalty; 40(b) remuneration disallowance risk</td><td>Identify all partner payments from April 2025. Deduct TDS if aggregate > ₹20,000. File in 26Q.</td></tr>
+            <tr><td>12</td><td>Form 16A not downloaded from TRACES (prepared manually instead)</td><td>Not acceptable — 16A must be TRACES-generated</td><td>Only TRACES-generated 16A is valid. Cannot be prepared manually.</td></tr>
+            <tr><td>13</td><td>Not filing nil TDS return when no payments made in quarter</td><td>Defaults on TRACES; may attract notices</td><td>If TAN is active and no payments — file nil return. Prevents compliance default on TRACES.</td></tr>
+            <tr><td>14</td><td>194-IA TDS on property — not checking stamp duty value</td><td>Short deduction if stamp duty value > ₹50L but actual price < ₹50L</td><td>From FY 2025-26 — compare BOTH actual and stamp duty value. TDS applies if either exceeds ₹50L.</td></tr>
+            <tr><td>15</td><td>Deductee PAN mismatch in Form 16A</td><td>Deductee cannot claim TDS credit in 26AS</td><td>Verify each deductee PAN in TRACES after return is processed. Correct via C4 correction if mismatch.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S8: QC -->
+    <div class="section" id="s8">
+      <div class="section-header">
+        <div class="section-icon">🔍</div>
+        <div class="section-title-group"><h2>Review & Quality Control</h2><p>Pre-filing checklists and Maker-Checker matrix</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Pre-Filing Checklist — TDS Return</div>
+        <ul class="checklist">
+          <li>All deductee PANs validated — no invalid or missing PANs</li>
+          <li>All challans verified on TRACES/OLTAS — BSR, date, SRN, amount correct</li>
+          <li>Section-wise classification of payments reviewed by senior</li>
+          <li>206AB compliance check run and documented for high-value payees</li>
+          <li>15G/15H entries matched and archived</li>
+          <li>197 certificate details entered correctly (section, rate, validity)</li>
+          <li>Total TDS in return = Total challan deposit amount (no variance)</li>
+          <li>194T entries included for partner payments (if firm client, FY 2025-26)</li>
+          <li>194Q entries included (if buyer turnover > ₹10 Cr and purchases > ₹50L)</li>
+          <li>FVU validation run — zero errors</li>
+          <li>Previous quarter's correction (if any) incorporated</li>
+          <li>Senior reviewed RPU data before FVU validation</li>
+          <li>Return filed within due date — late fee computed if applicable</li>
+          <li>PRN noted and TRACES acceptance verified (within 48 hours)</li>
+          <li>Form 16A / 16 issued to deductees within 15 days of return due date</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Maker–Checker Matrix</div>
+        <table>
+          <thead><tr><th>Activity</th><th>Maker</th><th>Checker</th><th>Authority</th></tr></thead>
+          <tbody>
+            <tr><td>TDS monthly computation</td><td>Article</td><td>Executive</td><td>—</td></tr>
+            <tr><td>Challan creation and deposit</td><td>Executive</td><td>Senior</td><td>Partner approval if > ₹50,000</td></tr>
+            <tr><td>RPU data entry (24Q / 26Q)</td><td>Article / Executive</td><td>Senior</td><td>—</td></tr>
+            <tr><td>FVU validation and upload</td><td>Executive</td><td>Senior</td><td>—</td></tr>
+            <tr><td>TRACES Form 16A / 16 download & issuance</td><td>Executive</td><td>Senior confirms</td><td>—</td></tr>
+            <tr><td>Correction statement preparation</td><td>Senior</td><td>Partner</td><td>Partner</td></tr>
+            <tr><td>15CA/CB for non-resident payments</td><td>Senior</td><td>Partner</td><td>Partner mandatory</td></tr>
+            <tr><td>Demand notice response</td><td>Senior</td><td>Partner</td><td>Partner</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S9: ADVANCED -->
+    <div class="section" id="s9">
+      <div class="section-header">
+        <div class="section-icon">📈</div>
+        <div class="section-title-group"><h2>Advanced Level Knowledge</h2><p>Complex TDS scenarios, non-resident payments, and demand handling</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Complex Scenarios</div>
+        <table>
+          <thead><tr><th>Scenario</th><th>Section</th><th>Approach</th></tr></thead>
+          <tbody>
+            <tr><td>Payment to non-resident (NR) — royalty / technical fees</td><td>Sec. 195; DTAA</td><td>Check if DTAA benefit available — lower rate in DTAA prevails. NR must provide tax residency certificate (TRC) + Form 10F. Obtain CA-certified Form 15CB; file Form 15CA on portal before remittance.</td></tr>
+            <tr><td>TDS on sale of property by NR seller</td><td>Sec. 195 / 197</td><td>Buyer must deduct TDS on entire sale consideration at applicable rate (can be 20%+ without DTAA). NR seller applies for Sec. 197 certificate. Without 197, buyer must deduct at maximum rate — serious compliance risk.</td></tr>
+            <tr><td>Transporter payments and PAN declaration</td><td>Sec. 194C</td><td>194C(6): No TDS if transporter furnishes PAN and declares owns ≤ 10 goods vehicles. Archive declaration. If PAN not given — deduct at 1%/2%. Changed vehicle count? Reverify annually.</td></tr>
+            <tr><td>Works contract — TDS classification</td><td>194C vs 194J</td><td>194C: contract that involves both supply + work (e.g., printing, catering, transport). 194J: contract purely for professional/technical service. If contract has both elements — apply 194C to goods portion, 194J to service portion. Or full amount to predominant nature — document rationale.</td></tr>
+            <tr><td>Employer absorbs TDS on salary (grossing up)</td><td>Sec. 192 + Perquisite</td><td>If employer pays TDS on behalf of employee — tax paid on behalf of employee = perquisite. Must be grossed up. Iterative computation required. Complex — handle at senior level only.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Demand Notice Handling — TRACES / ITD</div>
+        <table>
+          <thead><tr><th>Notice Type</th><th>Trigger</th><th>Response</th></tr></thead>
+          <tbody>
+            <tr><td>TRACES Justification Report</td><td>Challan mismatch, PAN errors, short deduction</td><td>Download justification from TRACES → identify specific errors → file correction statement</td></tr>
+            <tr><td>Sec. 200A — Processing demand</td><td>Auto-processing of TDS return; additional fees / interest computed</td><td>Review processing statement → if correct, pay → if wrong, file rectification → if contested, file appeal</td></tr>
+            <tr><td>Sec. 271H — Penalty for non-filing</td><td>Return not filed within due date</td><td>File return immediately; pay 234E; respond to penalty notice citing reasonable cause if any</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- S10: OFFICE SOP -->
+    <div class="section" id="s10">
+      <div class="section-header">
+        <div class="section-icon">🧑‍💼</div>
+        <div class="section-title-group"><h2>Office SOP & Conduct</h2><p>Monthly calendar, client communication, and file management</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">TDS Compliance Calendar — Monthly / Quarterly</div>
+        <table>
+          <thead><tr><th>Date</th><th>Activity</th><th>Who</th></tr></thead>
+          <tbody>
+            <tr><td>1st–5th</td><td>Collect monthly payment data from client; compute TDS payable</td><td>Article / Executive</td></tr>
+            <tr><td>5th–7th</td><td>Prepare challan; get partner approval (if > ₹50K); deposit by 7th</td><td>Executive + Senior</td></tr>
+            <tr><td>7th</td><td>TDS / TCS deposit due date (monthly)</td><td>Deadline</td></tr>
+            <tr><td>8th–15th</td><td>Update TDS register; archive challan; verify on TRACES</td><td>Executive</td></tr>
+            <tr><td>After quarter end</td><td>Compile quarter data; prepare RPU; validate FVU; file return</td><td>Executive + Senior</td></tr>
+            <tr><td>Within 15 days of return filing</td><td>Generate and issue Form 16A from TRACES</td><td>Executive</td></tr>
+            <tr><td>April (start of FY)</td><td>Collect employee investment declarations (Form 12BB); set up 194T tracking for firm clients</td><td>Article / Executive</td></tr>
+            <tr><td>March (year end)</td><td>Review all year-end payables; ensure TDS on outstanding; compute final salary TDS for Q4</td><td>Senior + Executive</td></tr>
+            <tr><td>By 15 June</td><td>Issue Form 16 (Part A + B) to all employees</td><td>Executive + Senior</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Folder Structure & Naming Conventions</div>
+        <div class="provision">
+          <div class="provision-ref">Folder Hierarchy</div>
+          <div class="provision-text mono">
+            Clients/[CLIENT_NAME]/TDS/<br>
+            └── FY_2025-26/<br>
+            &nbsp;&nbsp;&nbsp;├── Challans/<br>
+            &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [CLIENT]_Challan_Apr2025.pdf<br>
+            &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── ...<br>
+            &nbsp;&nbsp;&nbsp;├── Returns/<br>
+            &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [CLIENT]_24Q_Q1_FY2526.fvu<br>
+            &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── [CLIENT]_26Q_Q1_FY2526.fvu<br>
+            &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── ...<br>
+            &nbsp;&nbsp;&nbsp;├── Certificates/<br>
+            &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── 16A_Q1/ [one PDF per deductee]<br>
+            &nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── Form16_FY2526/ [employee-wise]<br>
+            &nbsp;&nbsp;&nbsp;├── 15G_15H/ [scanned declarations]<br>
+            &nbsp;&nbsp;&nbsp;├── 206AB_Checks/ [quarterly screenshots]<br>
+            &nbsp;&nbsp;&nbsp;└── [CLIENT]_TDS_Register_FY2526.xlsx
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S11: TOOLS -->
+    <div class="section" id="s11">
+      <div class="section-header">
+        <div class="section-icon">🧭</div>
+        <div class="section-title-group"><h2>Tools & Software</h2><p>RPU, FVU, TRACES, and OLTAS navigation</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">TRACES Portal — Key Navigation</div>
+        <table>
+          <thead><tr><th>Task</th><th>TRACES Path</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Download Conso File (for correction)</td><td>Statements / Payments → Request for Conso File</td><td>Need token number from original filing</td></tr>
+            <tr><td>Check Challan Status</td><td>Statements / Payments → Challan Status</td><td>Use BSR + date + SRN; verify credited</td></tr>
+            <tr><td>View / Download 26AS</td><td>View 26AS (deductor login)</td><td>Also on IT portal — cross-verify</td></tr>
+            <tr><td>Download Form 16A</td><td>Downloads → Form 16A</td><td>Request after return accepted; specify quarter; download ZIP</td></tr>
+            <tr><td>Download Form 16 (Part A)</td><td>Downloads → Form 16</td><td>Q4 24Q only; after 31 May return accepted</td></tr>
+            <tr><td>206AB Compliance Check</td><td>incometax.gov.in → Compliance Check → Sec. 206AB</td><td>Bulk PAN verification available</td></tr>
+            <tr><td>Justification Report</td><td>Statements / Payments → Justification Report</td><td>Understand demand details before responding</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">RPU & FVU — Practical Tips</div>
+        <ul class="std">
+          <li><strong>Always use latest RPU version:</strong> NSDL updates RPU multiple times per quarter. Outdated RPU may not have new section codes (e.g., 194T added in latest version for FY 2025-26).</li>
+          <li><strong>Multiple challans in one return:</strong> You can map multiple challans in one return. Each deductee entry must be mapped to a specific challan. Total of all deductee TDS mapped to each challan must not exceed challan amount.</li>
+          <li><strong>Unmapped challan balance:</strong> If challan has excess after mapping deductees — show as "Unmatched" in RPU. This creates a TRACES credit available for future returns.</li>
+          <li><strong>Common FVU errors and fixes:</strong> T_FV_1019 (PAN invalid — verify PAN); T_FV_4005 (challan mismatch — recheck BSR/SRN); T_FV_2038 (deductee amount exceeds challan — check mapping).</li>
+          <li><strong>Prepare separate files for 24Q and 26Q:</strong> Each form is a separate .fvu file and separate upload. Do not combine salary and non-salary in one return.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S12: CASE STUDIES -->
+    <div class="section" id="s12">
+      <div class="section-header">
+        <div class="section-icon">📚</div>
+        <div class="section-title-group"><h2>Case Studies</h2><p>Real-life scenarios — Problem → Approach → Solution → Takeaway</p></div>
+      </div>
+      <div class="case-study">
+        <div class="case-study-header">
+          <div class="case-num">1</div>
+          <div><strong>TDS Not Deducted on Year-End Provisions — 40(a)(ia) Disallowance</strong><br><small style="opacity:0.7;">Manufacturing Client | Annual Contractor Payable ₹80L | FY 2023-24</small></div>
+        </div>
+        <div class="case-study-body">
+          <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>During Income Tax Audit for a manufacturing client, the auditor flagged that contractor expenses of ₹80L were booked as year-end provision in March 2024, but TDS was not deducted (or deposited). The party's account showed "Creditor — provision" at year end. Since TDS was not deducted and deposited, Sec. 40(a)(ia) applied — 30% of ₹80L (₹24L) was to be disallowed in the P&L, resulting in ₹24L additional taxable income and approximately ₹7.44L additional tax.</p></div>
+          <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Senior verified the claim: Was TDS deducted before year-end? No. Was it deducted and deposited before due date of ITR? The proviso to Sec. 40(a)(ia) allows disallowance to be reversed if TDS is deducted and deposited before the due date of filing ITR (31 October for audit case). FY 2023-24 provisions — deduct TDS now; deposit; file by 31 October 2024. Disallowance reverses.</p></div>
+          <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>TDS of ₹1.6L (2% of ₹80L under 194C) was deducted from the year-end provision and deposited along with interest @ 1% per month (for late deduction from March to deposit date). Deposited in September 2024. Disallowance reversed in ITR filed in October 2024. Tax saving of ₹7.44L achieved (net of TDS deposit + interest cost of ~₹14,000). Client implemented year-end TDS review process — now standard in March every year.</p></div>
+          <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Year-end provisions in books = credit to payee = TDS trigger. Always conduct a year-end TDS review in March for all clients. The proviso to 40(a)(ia) is a valuable safety valve — but it must be used before ITR due date. Late action = permanent disallowance.</p></div>
+        </div>
+      </div>
+      <div class="case-study">
+        <div class="case-study-header">
+          <div class="case-num">2</div>
+          <div><strong>Wrong Section — 194C instead of 194J — Demand Notice</strong><br><small style="opacity:0.7;">Service Sector Client | IT Consultancy Payments ₹25L | FY 2024-25</small></div>
+        </div>
+        <div class="case-study-body">
+          <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>A service sector client was paying ₹25L annually to an IT consultancy firm for software development services. The article handling TDS applied Section 194C (contractor — 2% rate), deducting ₹50,000 as TDS. However, software development is a technical service under 194J at 2% (technical service rate) and the consultancy provided specialized professional services — applicable rate was 10% (professional service). Department issued demand notice for short deduction: differential TDS = ₹2,00,000 (₹2.5L at 10% = ₹2.5L, minus ₹50K deposited = ₹2L shortfall) plus interest.</p></div>
+          <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Senior reviewed the contract: The consultancy provided complete software design + development + implementation — a professional/technical service. 194C applies when the primary nature is "work" involving supply of goods + service. Pure technical/professional service = 194J. In this case, since technical service (2%) vs professional service (10%) distinction also matters — reviewed nature of work. Software development by a firm = technical service at 2% under 194J. So correct TDS = 2% of ₹25L = ₹50,000. Same as already deposited. Differential demand was contested.</p></div>
+          <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>Filed detailed written response to demand notice with contract documentation showing nature of service = technical service (not professional). Sec. 194J(a)(technical) rate = 2% = same as 194C rate — TDS correctly deposited. Notice was withdrawn — no additional payment required. However, correction statement filed to correct section from 194C to 194J(a) to ensure deductee's 26AS shows correct section. Lesson: Even if tax amount is same, section must be correct.</p></div>
+          <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Section classification is not merely academic — wrong section = demand notice even if rate is same. 194C vs 194J is the most common misclassification. Key test: Is there a defined "work" with supply of material? → 194C. Is it purely service/professional/technical? → 194J. Always check the contract, not just the invoice.</p></div>
+        </div>
+      </div>
+      <div class="case-study">
+        <div class="case-study-header">
+          <div class="case-num">3</div>
+          <div><strong>Sec. 194T — First Year Implementation for Firm Client</strong><br><small style="opacity:0.7;">Trading Partnership Firm | 3 Partners | Partner Remuneration ₹36L/year | FY 2025-26</small></div>
+        </div>
+        <div class="case-study-body">
+          <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>A trading partnership firm (client of the firm since 2019) pays each of its 3 partners ₹12L annually as remuneration (₹1L/month) and ₹3L each as interest on capital. Total partner payments = ₹45L per year. The article handling the client was unaware of new Sec. 194T effective from April 2025. For Q1 (April–June 2025), ₹3.75L was paid per partner as remuneration + interest with no TDS. Q1 26Q return was filed without 194T entries. Demand under 200A was generated for the entire quarter.</p></div>
+          <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Senior immediately identified the 194T gap. Computed TDS: Each partner receives ₹3,75,000 in Q1 → TDS @ 10% = ₹37,500 per partner → 3 partners = ₹1,12,500 total for Q1. Computed interest on late deduction (1% per month from April to current date) and interest on late deposit (1.5%). Prepared correction statement for Q1 26Q to include 194T entries. Also planned Q2 onwards to include 194T in regular monthly TDS. Firm client needed TAN verification — they had TAN from earlier; confirmed operational.</p></div>
+          <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>Deposited ₹1,12,500 TDS + interest immediately. Filed Q1 correction statement with 194T entries. Going forward, set up monthly TDS computation template including 194T line. Partners' ITRs (filed by July 2026) will now claim 194T TDS credit. Firm briefed on 194T; all 3 partners briefed to expect TDS credit in their 26AS. Proactive communication prevented client-partner confusion.</p></div>
+          <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>New sections enacted in Finance Act must be incorporated at the start of the relevant FY — not discovered via demand notice. The firm has a responsibility to proactively update SOPs every April. Sec. 194T is the most significant new TDS section in recent years — it affects every single partnership firm and LLP client. Set up April-start review as a mandatory protocol.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S13: QUICK REF -->
+    <div class="section" id="s13">
+      <div class="section-header">
+        <div class="section-icon">📝</div>
+        <div class="section-title-group"><h2>Quick Reference</h2><p>Due dates, formula sheet, section index, and one-page checklist</p></div>
+      </div>
+      <div class="card">
+        <div class="card-title">One-Page Monthly TDS Checklist</div>
+        <div class="two-col">
+          <div>
+            <strong style="font-size:12px;color:var(--emerald);text-transform:uppercase;letter-spacing:0.5px;">Monthly Deposit</strong>
+            <ul class="checklist">
+              <li>All payments classified section-wise</li>
+              <li>PAN validated for all new payees</li>
+              <li>206AB check done for applicable payees</li>
+              <li>15G/15H entries reviewed and archived</li>
+              <li>197 certificate rates applied correctly</li>
+              <li>Challan created and deposited by 7th</li>
+            </ul>
+          </div>
+          <div>
+            <strong style="font-size:12px;color:var(--forest);text-transform:uppercase;letter-spacing:0.5px;">Quarterly Return</strong>
+            <ul class="checklist">
+              <li>RPU latest version downloaded</li>
+              <li>All challan details verified on TRACES</li>
+              <li>All deductee PANs validated</li>
+              <li>FVU run — zero errors</li>
+              <li>Return filed by due date</li>
+              <li>PRN noted; TRACES acceptance confirmed</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <strong style="font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:0.5px;">Post-Filing</strong>
+          <ul class="checklist">
+            <li>Form 16A downloaded from TRACES and issued to deductees</li>
+            <li>Form 16 (salary) issued by 15 June (Q4)</li>
+            <li>TDS register updated with quarter summary</li>
+            <li>Compliance tracker updated</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Most Critical TDS Sections — Quick Index</div>
+        <div class="two-col">
+          <table>
+            <thead><tr><th>Section</th><th>Payment Type</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td>192</td><td>Salary</td><td>Slab</td></tr>
+              <tr><td>194A</td><td>Interest (FD etc.)</td><td>10%</td></tr>
+              <tr><td>194C</td><td>Contractor</td><td>1%/2%</td></tr>
+              <tr><td>194H</td><td>Commission</td><td>5%</td></tr>
+              <tr><td>194-I</td><td>Rent</td><td>10%/2%</td></tr>
+              <tr><td>194-IA</td><td>Property purchase</td><td>1%</td></tr>
+              <tr><td>194J</td><td>Prof / Technical fees</td><td>10%/2%</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead><tr><th>Section</th><th>Payment Type</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td>194Q</td><td>Purchase of goods</td><td>0.1%</td></tr>
+              <tr><td>194T</td><td>Partner payments (NEW)</td><td>10%</td></tr>
+              <tr><td>195</td><td>NR payments</td><td>As applicable</td></tr>
+              <tr><td>206AB</td><td>Non-filer higher TDS</td><td>2x or 5%</td></tr>
+              <tr><td>234E</td><td>Late return fee</td><td>₹200/day</td></tr>
+              <tr><td>271H</td><td>Non-filing penalty</td><td>₹10K–₹1L</td></tr>
+              <tr><td>276B</td><td>Non-deposit (criminal)</td><td>3m–7yr RI</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="alert alert-green"><div class="alert-icon">📞</div><div><strong>Escalation Protocol:</strong> Non-resident payments, 15CA/CB, demand notices > ₹50,000, and new section applicability queries — always escalate to CA Akash Agarwal. Contact: <strong>8799999935</strong>. Never guess on TDS sections — wrong section creates demand on deductor and loss of credit for deductee.</div></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
